@@ -794,31 +794,22 @@
   <script src="script.js"></script>
   <script>
     (function () {
-      function cleanNetlify() {
-        document.querySelectorAll('*').forEach(function (el) {
-          var tag = (el.tagName || '').toLowerCase();
-          if (tag.indexOf('netlify') !== -1) {
-            el.remove();
-            return;
-          }
-          if (el.shadowRoot && el.shadowRoot.innerHTML.indexOf('Netlify') !== -1) {
-            el.remove();
-          }
-        });
-        Array.from(document.documentElement.children).forEach(function (el) {
-          if (el.tagName !== 'HEAD' && el.tagName !== 'BODY') {
+      function nukeInjectedBadge() {
+        document.querySelectorAll('body > *, html > *').forEach(function (el) {
+          if (el.tagName === 'HEAD' || el.tagName === 'BODY' || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') return;
+          // Kendi WhatsApp ve site elemanlarimizi koru
+          if (el.closest('header, main, footer, nav') || el.querySelector('a[href*="wa.me"], a[href*="whatsapp"]') || (el.matches && el.matches('a[href*="wa.me"], a[href*="whatsapp"]'))) return;
+
+          var style = window.getComputedStyle(el);
+          var z = parseInt(style.zIndex, 10);
+          if (style.position === 'fixed' && (z >= 9999 || el.shadowRoot === null && el.innerHTML === '')) {
             el.remove();
           }
         });
       }
-      cleanNetlify();
-      var obs = new MutationObserver(cleanNetlify);
-      obs.observe(document.documentElement, { childList: true, subtree: true });
-      var count = 0;
-      var timer = setInterval(function () {
-        cleanNetlify();
-        if (++count > 20) clearInterval(timer);
-      }, 250);
+      nukeInjectedBadge();
+      new MutationObserver(nukeInjectedBadge).observe(document.documentElement, { childList: true, subtree: true });
+      setInterval(nukeInjectedBadge, 400);
     })();
   </script>
 </body>
