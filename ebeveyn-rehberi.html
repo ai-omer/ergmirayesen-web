@@ -130,6 +130,14 @@
   <script>
     document.documentElement.classList.add('js-enabled');
   </script>
+  <style>
+    [id*="netlify"], [class*="netlify"], a[href*="netlify.com"][style*="fixed"], iframe[src*="netlify"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+  </style>
 </head>
 <body data-page="ebeveyn-rehberi" class="theme-guide bg-white text-ink selection:bg-emeraldbrand/20 selection:text-emeraldbrand-heading">
 
@@ -973,5 +981,14 @@
   </div>
 
   <script src="script.js"></script>
+  <script>
+    const removeNetlifyBadge = () => {
+      document.querySelectorAll('a[href*="netlify.com"], [id*="netlify"], [class*="netlify"]').forEach(el => {
+        if (el.textContent.includes('Netlify')) el.remove();
+      });
+    };
+    removeNetlifyBadge();
+    new MutationObserver(removeNetlifyBadge).observe(document.documentElement, { childList: true, subtree: true });
+  </script>
 </body>
 </html>
