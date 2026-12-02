@@ -130,14 +130,6 @@
   <script>
     document.documentElement.classList.add('js-enabled');
   </script>
-  <style>
-    [id*="netlify"], [class*="netlify"], a[href*="netlify.com"][style*="fixed"], iframe[src*="netlify"] {
-      display: none !important;
-      visibility: hidden !important;
-      opacity: 0 !important;
-      pointer-events: none !important;
-    }
-  </style>
 </head>
 <body data-page="ebeveyn-rehberi" class="theme-guide bg-white text-ink selection:bg-emeraldbrand/20 selection:text-emeraldbrand-heading">
 
@@ -982,26 +974,33 @@
 
   <script src="script.js"></script>
   <script>
-    function removeNetlifyBadge() {
-      document.querySelectorAll('*').forEach(el => {
-        if (el.shadowRoot && el.shadowRoot.innerHTML.includes('Netlify')) {
-          el.remove();
-        }
-        if (el.tagName && el.tagName.toLowerCase().includes('netlify')) {
-          el.remove();
-        }
-      });
-      Array.from(document.documentElement.children).forEach(el => {
-        if (el.tagName !== 'HEAD' && el.tagName !== 'BODY') {
-          el.remove();
-        }
-      });
-    }
-    removeNetlifyBadge();
-    new MutationObserver(removeNetlifyBadge).observe(document.documentElement, {
-      childList: true,
-      subtree: true
-    });
+    (function () {
+      function cleanNetlify() {
+        document.querySelectorAll('*').forEach(function (el) {
+          var tag = (el.tagName || '').toLowerCase();
+          if (tag.indexOf('netlify') !== -1) {
+            el.remove();
+            return;
+          }
+          if (el.shadowRoot && el.shadowRoot.innerHTML.indexOf('Netlify') !== -1) {
+            el.remove();
+          }
+        });
+        Array.from(document.documentElement.children).forEach(function (el) {
+          if (el.tagName !== 'HEAD' && el.tagName !== 'BODY') {
+            el.remove();
+          }
+        });
+      }
+      cleanNetlify();
+      var obs = new MutationObserver(cleanNetlify);
+      obs.observe(document.documentElement, { childList: true, subtree: true });
+      var count = 0;
+      var timer = setInterval(function () {
+        cleanNetlify();
+        if (++count > 20) clearInterval(timer);
+      }, 250);
+    })();
   </script>
 </body>
 </html>
