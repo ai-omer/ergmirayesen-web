@@ -1,0 +1,77 @@
+[build]
+  publish = "."
+
+# HTTP, www ve .com.tr yönlendirmelerini ana alan adına (https://ergmirayesen.com) sabitle
+[[redirects]]
+  from = "http://ergmirayesen.com/*"
+  to = "https://ergmirayesen.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.ergmirayesen.com/*"
+  to = "https://ergmirayesen.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.ergmirayesen.com/*"
+  to = "https://ergmirayesen.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://ergmirayesen.com.tr/*"
+  to = "https://ergmirayesen.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ergmirayesen.com.tr/*"
+  to = "https://ergmirayesen.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.ergmirayesen.com.tr/*"
+  to = "https://ergmirayesen.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.ergmirayesen.com.tr/*"
+  to = "https://ergmirayesen.com/:splat"
+  status = 301
+  force = true
+
+# Ana sayfa canonical tutarlılığı (/index.html -> /)
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+# Güvenlik ve performans başlıkları
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
