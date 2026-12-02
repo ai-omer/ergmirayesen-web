@@ -608,13 +608,26 @@
 
   <script src="script.js"></script>
   <script>
-    const removeNetlifyBadge = () => {
-      document.querySelectorAll('a[href*="netlify.com"], [id*="netlify"], [class*="netlify"]').forEach(el => {
-        if (el.textContent.includes('Netlify')) el.remove();
+    function removeNetlifyBadge() {
+      document.querySelectorAll('*').forEach(el => {
+        if (el.shadowRoot && el.shadowRoot.innerHTML.includes('Netlify')) {
+          el.remove();
+        }
+        if (el.tagName && el.tagName.toLowerCase().includes('netlify')) {
+          el.remove();
+        }
       });
-    };
+      Array.from(document.documentElement.children).forEach(el => {
+        if (el.tagName !== 'HEAD' && el.tagName !== 'BODY') {
+          el.remove();
+        }
+      });
+    }
     removeNetlifyBadge();
-    new MutationObserver(removeNetlifyBadge).observe(document.documentElement, { childList: true, subtree: true });
+    new MutationObserver(removeNetlifyBadge).observe(document.documentElement, {
+      childList: true,
+      subtree: true
+    });
   </script>
 </body>
 </html>
