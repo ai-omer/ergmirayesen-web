@@ -1,0 +1,25 @@
+{
+  "name": "Ergoterapist Miray Esen",
+  "short_name": "Miray Esen",
+  "description": "Antalya Çocuk Gelişimi ve Pediatrik Ergoterapi — Ergoterapist Miray Esen",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF6EC",
+  "theme_color": "#FFF6EC",
+  "icons": [
+    {
+      "src": "android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/logo-badge.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
